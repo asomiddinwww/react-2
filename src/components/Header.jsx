@@ -58,7 +58,9 @@ const Header = () => {
         </ul>
       </div>
       <div>
-        <button>Sign up</button>
+        <Link to={"/login"}>
+        <button className="cursor-pointer"> Sign up</button>
+        </Link>
       </div>
     </div>
   );

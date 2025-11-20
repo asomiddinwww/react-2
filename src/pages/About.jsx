@@ -22,11 +22,25 @@ const About = () => {
   return (
     <div className="w-full p-5 grid grid-cols-4 gap-2">
       {data.map((user) => (
-        <Link to={`/users/${user.id}`} key={user.id} className="p-3 bg-amber-300 rounded-2xl">
-            <p>{user.name}</p>
-            <h1>{user.img}</h1>
-            <h1>{user.email}</h1>
-            <h1>{user.address.zipcode}</h1>
+        <Link
+          to={`/users/${user.id}`}
+          key={user.id}
+          className="p-3 bg-amber-300 rounded-2xl"
+        >
+          <div className="p-5 bg-white rounded-2xl shadow-md">
+      <h1 className="text-3xl font-bold mb-3">{user.name}</h1>
+      <p><strong>Email:</strong> {user.email}</p>
+      <p><strong>Phone:</strong> {user.phone}</p>
+      <p><strong>Website:</strong> {user.website}</p>
+
+      {user.address && (
+        <>
+          <p><strong>City:</strong> {user.address.city}</p>
+          <p><strong>Street:</strong> {user.address.street}</p>
+          <p><strong>Zipcode:</strong> {user.address.zipcode}</p>
+        </>
+      )}
+    </div>
         </Link>
       ))}
     </div>
